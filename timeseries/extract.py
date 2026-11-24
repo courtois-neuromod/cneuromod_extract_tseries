@@ -412,7 +412,7 @@ class ExtractionAnalysis:
         subject: str,
         subject_mask: nib.nifti1.Nifti1Image,
         atlas_masker: Union[NiftiLabelsMasker, NiftiMapsMasker, NiftiMasker],
-    ) -> np.array:
+    ) -> Union[np.array, None]:
         """.
 
         Extract timeseries from denoised volume.
@@ -427,7 +427,7 @@ class ExtractionAnalysis:
 
         if not denoised_img:
             print(f"{img} : no volume after scrubbing")
-            return None, None
+            return None
 
         else:
             return atlas_masker.fit_transform(denoised_img).astype(np.float32)
